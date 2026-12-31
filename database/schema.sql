@@ -15,7 +15,7 @@ USE smart_vision_cafe;
 
 CREATE TABLE IF NOT EXISTS `tables` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    table_code VARCHAR(20) NOT NULL,
+    table_code VARCHAR(20) NOT NULL UNIQUE,
     table_name VARCHAR(100),
     area VARCHAR(50),
 
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS detection_history (
 -- DATA AWAL 10 MEJA
 -- =========================================
 
-INSERT INTO `tables`
+INSERT IGNORE INTO `tables`
 (table_code, table_name, area)
 VALUES
 ('M01', 'Meja 01', 'Indoor'),
@@ -64,3 +64,21 @@ VALUES
 ('M08', 'Meja 08', 'Outdoor'),
 ('M09', 'Meja 09', 'Outdoor'),
 ('M10', 'Meja 10', 'Outdoor');
+
+USE smart_vision_cafe;
+
+SELECT * FROM `tables`;
+
+SELECT * FROM detection_history;
+
+USE smart_vision_cafe;
+
+SELECT COUNT(*) AS total_meja
+FROM `tables`;
+
+SELECT table_code, COUNT(*) AS jumlah
+FROM `tables`
+GROUP BY table_code
+ORDER BY table_code;
+
+SELECT * FROM smart_vision_cafe.`tables`;
