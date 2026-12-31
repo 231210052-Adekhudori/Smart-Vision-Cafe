@@ -14,7 +14,7 @@ ENDPOINT = ""
 WARNA = {
     "kosong": (0, 200, 0),
     "terisi": (0, 0, 255),
-    "tidak diketahui": (160, 160, 160),
+        "tidak diketahui": (0, 255, 255),
 }
 
 
