@@ -33,8 +33,8 @@ def kirim(kode, status, yakin):
 
 def main():
     daftar_roi = baca_roi()
-    status_meja = StatusMeja(daftar_roi)
     kamera = buka_kamera()
+    status_meja = StatusMeja(daftar_roi)
     terkirim = {}
     coba_lagi = 0
 
